@@ -11,6 +11,7 @@
 import json
 import time
 import os
+from pathlib import Path
 import asyncio
 from typing import Dict
 from dotenv import load_dotenv
@@ -21,13 +22,13 @@ from autogen_agentchat.ui import Console
 from autogen_ext.models.openai import OpenAIChatCompletionClient
 
 # 加载环境变量
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 api_key = os.getenv('OPENAI_API_KEY')
 base_url = os.getenv('OPENAI_API_BASE')
 
 # 配置OPENAI COMPATIBLE客户端
 model_client = OpenAIChatCompletionClient(
-    model="qwen-plus",
+    model="qwen4-max",
     api_key=api_key,
     base_url=base_url,
     model_info={

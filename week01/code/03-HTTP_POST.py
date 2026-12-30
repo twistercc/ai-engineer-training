@@ -1,14 +1,15 @@
 import http.client
 import json
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 
 # 加载环境变量
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 
 conn = http.client.HTTPSConnection("dashscope.aliyuncs.com")
 payload = json.dumps({
-   "model": "qwen-plus",
+   "model": "qwen4-max",
    "messages": [
       {
          "role": "user",

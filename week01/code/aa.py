@@ -1,9 +1,16 @@
 # 1 模型 I/O 模块
-from langchain.llms import openai
-from langchain.chat_models import ChatOpenAI
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
 from langchain.schema import HumanMessage
 
-chat = ChatOpenAI(model='gpt-5')
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
+chat = ChatOpenAI(
+    model="qwen4-max",
+    api_key=os.environ["OPENAI_API_KEY"],
+    base_url=os.environ["OPENAI_API_BASE"],
+)
 response = chat([HumanMessage(content="你好")])
 print(response.content)
 
@@ -12,7 +19,7 @@ print(response.content)
 
 from  langchain.chains import RetrievalQA
 qa_chain = RetrievalQA.from_chain_type(
-    llm = ChatOpenAI(model='gpt-5'),
+    llm = chat,
     chain_type="stuff",
     retriever = Retriever(type="memory", memory=MemoryType.MEMORY_VALUE, memory_key="some value")
 )

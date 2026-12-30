@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
@@ -8,7 +9,7 @@ from langchain_core.tools import Tool
 import datetime
 
 # 加载环境变量
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 api_key = os.getenv('OPENAI_API_KEY')
 base_url = os.getenv('OPENAI_API_BASE')
 
@@ -17,7 +18,7 @@ base_url = os.getenv('OPENAI_API_BASE')
 llm = ChatOpenAI(
     base_url=base_url,
     api_key=api_key,
-    model="qwen-max",
+    model="qwen4-max",
     temperature=0.7  # LangChain 特点：统一的参数配置
 )
 

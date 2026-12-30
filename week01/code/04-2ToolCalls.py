@@ -1,10 +1,11 @@
 import os
+from pathlib import Path
 import json
 from openai import OpenAI
 from dotenv import load_dotenv
 
 # 加载环境变量
-load_dotenv()
+load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 api_key= os.getenv('OPENAI_API_KEY')   
 base_url = os.getenv('OPENAI_API_BASE')
 
@@ -42,7 +43,7 @@ messages = [
 
 # 2. 使用定义的工具提示模型
 response = client.chat.completions.create(
-    model="qwen-plus",
+    model="qwen4-max",
     tools=tools,
     messages=messages,
 )
@@ -90,7 +91,7 @@ for i, message in enumerate(messages):
 
 
 response = client.chat.completions.create(
-    model="qwen-plus",
+    model="qwen4-max",
     tools=tools,
     messages=messages,
 )
