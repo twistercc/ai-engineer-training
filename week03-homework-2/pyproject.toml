@@ -3,5 +3,21 @@ name = "week03-homework-2"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
-dependencies = []
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "training-config[models]",
+    "llama-index-core>=0.13,<0.14",
+    "llama-index-llms-openai-like",
+    "llama-index-embeddings-langchain>=0.7,<0.8",
+    "llama-index-vector-stores-milvus",
+    "neo4j",
+    "fastapi",
+    "uvicorn",
+]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

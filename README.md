@@ -8,6 +8,16 @@
 请进入每周目录查看更详细的 README
 
 
+## Python 3.12 学习环境
+
+各周使用独立的 uv 虚拟环境。在对应周目录执行 `uv sync --locked`，第 8 周需要完整依赖时加 `--all-extras`。在 PyCharm 中选择该周的 `.venv/bin/python`。
+
+百炼密钥和模型名统一放在仓库根目录的 `.env`，字段见 [.env.example](.env.example)。请勿覆盖或提交已有的 `.env`。修改配置后重新启动脚本或 Notebook 内核。
+
+第 1 周的对话和向量练习、第 2 周的模型检查已接入 [training_config](training_config/__init__.py)。其他周也可以在自己的练习中使用 `from training_config import chat, get_embeddings`。课程原版示例中直接指定的模型仍按原代码运行，可能调用收费的云服务。
+
+在任一周目录执行 `uv run --no-sync python -m training_config` 可离线检查对话配置和已缓存的本地向量模型，不发送对话请求。
+
 # 学习周目录
 - 第 1 周：[`week01/README.md`](week01/README.md)
 - 第 2 周：[`week02/README.md`](week02/README.md)

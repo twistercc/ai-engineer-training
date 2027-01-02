@@ -3,9 +3,10 @@ import os
 import random
 
 import fitz
+# 在 macOS 上先加载 PyTorch 随附的 OpenMP 运行库，供 XGBoost 复用。
+import torch
 import xgboost as xgb
 from io import BytesIO
-import torch
 import re
 import pdfplumber
 import logging

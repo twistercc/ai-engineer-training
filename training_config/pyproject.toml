@@ -1,0 +1,23 @@
+[project]
+name = "training-config"
+version = "0.1.0"
+description = "Shared settings for ai-engineer-training"
+requires-python = ">=3.12,<3.13"
+dependencies = ["python-dotenv>=1.0"]
+
+[project.optional-dependencies]
+models = [
+    "openai>=1.50,<3",
+    "langchain-huggingface>=0.3.1,<2",
+    "sentence-transformers>=5.1.2,<5.2",
+    "transformers>=4.55,<5",
+    "huggingface-hub>=0.34.4,<1",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["training_config"]
+package-dir = {training_config = "."}

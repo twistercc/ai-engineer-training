@@ -42,7 +42,13 @@ docker build -t langchain-service:v1 .
 ## 4. 部署 Kubernetes 资源
 
 # 应用密钥配置
-C:\minikube\minikube.exe kubectl -- apply -f D:\AI工程化训练营\workspace\week08\p18_k8s\secret.yaml
+# secret.yaml 仅演示结构。部署时用当前环境中的百炼凭据生成 Secret，避免将密钥写入仓库。
+if (-not $env:DASHSCOPE_API_KEY) { throw "请先设置 DASHSCOPE_API_KEY" }
+@{ apiVersion = "v1"
+   kind = "Secret"
+   metadata = @{ name = "langchain-secrets" }
+   data = @{ "dashscope-api-key" = [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($env:DASHSCOPE_API_KEY)) }
+} | ConvertTo-Json -Depth 4 | kubectl apply --server-side -f -
 
 # 部署应用
 C:\minikube\minikube.exe kubectl -- apply -f D:\AI工程化训练营\workspace\week08\p18_k8s\deployment.yaml

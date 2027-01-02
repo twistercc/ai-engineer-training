@@ -1,15 +1,13 @@
 import http.client
+from urllib.parse import urlsplit
 import json
-import os
-from pathlib import Path
-from dotenv import load_dotenv
+from training_config import CHAT_MODEL, api_key, base_url
 
-# 加载环境变量
-load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
 
-conn = http.client.HTTPSConnection("dashscope.aliyuncs.com")
+endpoint = urlsplit(base_url())
+conn = http.client.HTTPSConnection(endpoint.netloc)
 payload = json.dumps({
-   "model": "qwen4-max",
+   "model": CHAT_MODEL,
    "messages": [
       {
          "role": "user",
@@ -21,14 +19,11 @@ payload = json.dumps({
    "stream": False
 })
 
-# 从环境变量获取API token
-api_token = os.getenv('OPENAI_API_KEY')  # 或者使用其他环境变量名
-
 headers = {
    'Content-Type': 'application/json',
-   'Authorization': f'Bearer {api_token}'
+   'Authorization': f'Bearer {api_key()}'
 }
-conn.request("POST", "/compatible-mode/v1/chat/completions", payload, headers)
+conn.request("POST", f"{endpoint.path}/chat/completions", payload, headers)
 res = conn.getresponse()
 data = res.read()
 

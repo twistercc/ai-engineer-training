@@ -3,8 +3,12 @@ name = "week08"
 version = "0.1.0"
 description = "Week 08 教学示例：LLM 服务化、LangGraph、K8s、监控与多模态实践"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    "training-config[models]",
+    "ipykernel",
+    "langchain-huggingface>=1",
+    "websockets",
     "fastapi",
     "uvicorn",
     "requests",
@@ -40,3 +44,10 @@ multimodal = [
 monitoring = [
     "prometheus-client",
 ]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

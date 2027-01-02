@@ -3,8 +3,20 @@ name = "week05-homework"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    "training-config[models]",
+    "mcp",
+    "langchain-mcp-adapters",
+    "langchain-openai",
+    "langgraph",
+    "langchain",
 	"python-dotenv",
-	# add your dependencies here and run `uv sync` to install them
 ]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

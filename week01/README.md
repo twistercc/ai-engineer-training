@@ -7,7 +7,7 @@ cd week01
 不管使用conda与否，我们都统一用uv来做依赖安装，一是因为它速度最快，二是因为比较好管理安装源
 ## 使用Conda的看这里
 ```
-conda create --name ai-engineer-week01 python=3.11
+conda create --name ai-engineer-week01 python=3.12
 conda activate ai-engineer-week01
 pip install uv
 uv pip install -r requirements.txt
@@ -21,13 +21,8 @@ source .venv/bin/activate
 ```
 
 # 设置环境变量
-```
-cp .env.example .env
-```
-然后打开.env，将里面的API KEY替换为自己的KEY，您可以访问：https://api.vveai.com 来获取Key，或使用其他自己喜欢的模型供应商，比如: https://openrouter.ai
-```
-OPENAI_API_KEY=replace-me-to-your-own-key>
-```
+
+本周使用[仓库根目录的共享配置](../README.md#python-312-学习环境)。已有的本地 `.env` 可能指向根目录的配置，请勿用示例文件覆盖。
 
 ## LangGraph 和 LlamaIndex 的本地向量检索
 
@@ -39,7 +34,7 @@ OPENAI_API_KEY=replace-me-to-your-own-key>
 uv run --locked python code/local_embeddings.py
 ```
 
-完整练习需要在本目录的 `.env` 中配置百炼的 `OPENAI_API_KEY` 和 `OPENAI_API_BASE=https://dashscope.aliyuncs.com/compatible-mode/v1`。请勿提交密钥。可以直接在 PyCharm 中运行对应脚本，或从本目录执行以下命令。
+完整练习会调用百炼。请勿提交密钥。可以直接在 PyCharm 中运行对应脚本，或从本目录执行以下命令。
 
 ```bash
 uv run --locked python code/06-llamaindex.py

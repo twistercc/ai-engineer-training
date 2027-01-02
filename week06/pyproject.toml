@@ -3,11 +3,25 @@ name = "week06"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    "training-config[models]",
+    "uvicorn",
+    "sqlalchemy",
+    "psycopg2-binary",
+    "pymysql",
+    "duckdb",
+    "clickhouse-connect",
+    "oracledb",
+    "pyhive",
+    "pyodbc",
+    "langchain-huggingface<1",
+    "ipykernel",
+    "jupyterlab>=4,<5",
+    "ipywidgets>=8,<9",
     "fastapi",
     "pydantic",
-    "vanna",
+    "vanna==0.7.9",
     "chromadb",
     "flask",
     "pandas",
@@ -20,3 +34,10 @@ dependencies = [
     "typing-extensions>=4.5.0",
     "langgraph>=0.0.40",
 ]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

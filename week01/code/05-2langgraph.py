@@ -1,24 +1,18 @@
 import json
-import os
-from pathlib import Path
 from typing import Dict, List, TypedDict
 from openai import OpenAI
-from dotenv import load_dotenv
+from training_config import CHAT_MODEL, api_key, base_url
 
 from langgraph.graph import StateGraph, END
 from langchain_community.vectorstores import FAISS
 
 from local_embeddings import MODEL_NAME, get_embeddings
 
-# 加载环境变量
-load_dotenv(Path(__file__).resolve().parents[1] / ".env", override=True)
-api_key = os.getenv('OPENAI_API_KEY')
-base_url = os.getenv('OPENAI_API_BASE')
 
 # 初始化 OpenAI 客户端
 client = OpenAI(
-    base_url=base_url,
-    api_key=api_key
+    base_url=base_url(),
+    api_key=api_key()
 )
 
 
@@ -110,7 +104,7 @@ def generate_summary(chunk: str) -> str:
     target_length = int(chunk_length * 0.3)  # 目标长度为原文的30%
     
     response = client.chat.completions.create(
-        model="qwen4-max",
+        model=CHAT_MODEL,
         messages=[
             {
                 "role": "system", 
@@ -130,7 +124,7 @@ def generate_summary(chunk: str) -> str:
     # 如果摘要仍然过长，进行二次压缩
     if len(summary) > target_length:
         response = client.chat.completions.create(
-            model="qwen4-max",
+            model=CHAT_MODEL,
             messages=[
                 {
                     "role": "system", 
@@ -172,7 +166,7 @@ def build_planning_tree(summaries: List[str]) -> Dict:
     }}
     """
     response = client.chat.completions.create(
-        model="qwen4-max",
+        model=CHAT_MODEL,
         messages=[{"role": "user", "content": prompt}],
         temperature=0
     )
@@ -221,7 +215,7 @@ def generate_section_content(title: str, context: str) -> str:
     5. 体现专业深度和分析价值
     """
     response = client.chat.completions.create(
-        model="qwen4-max",
+        model=CHAT_MODEL,
         messages=[{"role": "user", "content": prompt}],
         temperature=0
     )

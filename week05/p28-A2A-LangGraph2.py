@@ -1,4 +1,5 @@
 import logging
+from importlib import import_module
 import os
 import sys
 from typing import List, AsyncGenerator
@@ -21,7 +22,9 @@ from a2a.types import (
 from dotenv import load_dotenv
 
 # 导入我们之前创建的SearchAgent
-from p28-A2A-LangGraph import SearchAgent, ResponseFormat
+search_module = import_module("p28-A2A-LangGraph")
+SearchAgent = search_module.SearchAgent
+ResponseFormat = search_module.ResponseFormat
 
 load_dotenv()
 

@@ -61,7 +61,7 @@ def start_server():
     script_dir = Path(__file__).parent.resolve()
     try:
         subprocess.run(
-            ["uvicorn", "main_simple:app", "--host", "0.0.0.0", "--port", "7866", "--reload"],
+            ["uvicorn", "main_simple:app", "--host", "127.0.0.1", "--port", "7866", "--reload"],
             cwd=script_dir
         )
     except KeyboardInterrupt:
@@ -72,6 +72,8 @@ def start_server():
 
 def main():
     """主函数"""
+    # 让子进程使用当前虚拟环境的 ms-swift 和 uvicorn，避免调用 macOS 的同名命令。
+    os.environ["PATH"] = str(Path(sys.executable).parent) + os.pathsep + os.environ.get("PATH", "")
     print("=" * 60)
     print("🤖 AI模型微调平台 - 简化版")
     print("=" * 60)

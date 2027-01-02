@@ -1,0 +1,46 @@
+[project]
+name = "week10"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+# 课堂代码的直接依赖。原 requirements.txt 是 Windows / CUDA 的环境快照。
+dependencies = [
+    "training-config[models]",
+    "aiohttp",
+    "dashscope==1.25.1",
+    "datasets==4.4.1",
+    "faiss-cpu==1.12.0",
+    "fastapi==0.121.2",
+    "gradio==5.49.1",
+    "langchain==1.0.5",
+    "langchain-classic==1.0.0",
+    "langchain-community==0.4.1",
+    "langchain-core==1.0.4",
+    "langchain-openai==1.0.3",
+    "langchain-text-splitters==1.0.0",
+    "langgraph==1.0.3",
+    "langgraph-prebuilt==1.0.4",
+    "langgraph-checkpoint-postgres==3.0.1",
+    "mcp==1.21.1",
+    "numpy==2.3.4",
+    "openai==2.8.0",
+    "psycopg[binary,pool]>=3.2.12,<4",
+    "pydantic-settings==2.12.0",
+    "pydantic>=2.11.7,<2.12",
+    "pytest",
+    "pytest-cov",
+    "python-dotenv",
+    "python-multipart",
+    "ragas==0.3.9",
+    "redis",
+    "requests",
+    "torch==2.9.1",
+    "uvicorn",
+    "langchain-huggingface>=1",
+]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

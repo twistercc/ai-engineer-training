@@ -1,0 +1,37 @@
+[project]
+name = "week03-local-rag"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # 与其他周共用的对话和本地向量接口。
+    "python-dotenv>=1.1.1",
+    "openai==1.99.1",
+    "langchain-huggingface==0.3.1",
+    "sentence-transformers==5.1.2",
+    "transformers==4.55.0",
+    "huggingface-hub==0.34.4",
+    "torch==2.7.1",
+    "gradio>=5.44,<6",
+    "fastapi>=0.115.2,<0.117",
+    "uvicorn>=0.30.6",
+    "faiss-cpu>=1.11,<2",
+    "dashscope>=1.24,<2",
+    "llama-index-core>=0.13.1,<0.14",
+    "llama-index-vector-stores-faiss",
+    "llama-index-readers-file",
+    "llama-index-embeddings-dashscope",
+    "llama-index-embeddings-langchain>=0.7,<0.8",
+    "llama-index-postprocessor-dashscope-rerank",
+    "docx2txt",
+    "openpyxl>=3.1.5",
+    "pandas>=2.2,<3",
+    "simplejson",
+    "training-config[models]",
+]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

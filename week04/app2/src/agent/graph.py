@@ -154,30 +154,30 @@ def tongyi_llm_node(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:
 
             请提供专业、友好、有帮助的回复：
             """
-                    
-                    # 调用通义千问生成响应
-                    response = llm.invoke(full_prompt).strip()
-                    
-                    print(f"通义大模型响应: {response}")
-                    
-                except Exception as e:
-                    print(f"通义千问调用失败: {e}")
-                    # 降级到预设响应
-                    fallback_responses = {
-                        "query_order": "您可以通过订单号在'我的订单'页面查询订单状态。如需帮助，请提供订单号。",
-                        "modify_order": "订单修改需要在发货前进行。请联系客服或在订单详情页面选择修改选项。",
-                        "cancel_order": "未发货订单可以直接取消，已发货订单需要申请退货。取消后款项将在3-5个工作日退回。",
-                        "customer_service": "我是您的专属客服助手，很高兴为您服务。请详细描述您遇到的问题。",
-                        "payment_issue": "关于支付问题，请提供具体的错误信息，我会帮您解决。",
-                        "product_inquiry": "请告诉我您对哪款产品感兴趣，我会为您提供详细信息。",
-                        "unknown": "欢迎使用我们的电商服务！我可以帮您处理订单查询、修改、取消等问题。"
-                    }
-                    response = fallback_responses.get(intent, fallback_responses["unknown"])
-                
-                return {
-                    "response": response,
-                    "messages": state.messages + [{"role": "assistant", "content": response}]
-                }
+
+        # 调用通义千问生成响应
+        response = llm.invoke(full_prompt).strip()
+
+        print(f"通义大模型响应: {response}")
+
+    except Exception as e:
+        print(f"通义千问调用失败: {e}")
+        # 降级到预设响应
+        fallback_responses = {
+            "query_order": "您可以通过订单号在'我的订单'页面查询订单状态。如需帮助，请提供订单号。",
+            "modify_order": "订单修改需要在发货前进行。请联系客服或在订单详情页面选择修改选项。",
+            "cancel_order": "未发货订单可以直接取消，已发货订单需要申请退货。取消后款项将在3-5个工作日退回。",
+            "customer_service": "我是您的专属客服助手，很高兴为您服务。请详细描述您遇到的问题。",
+            "payment_issue": "关于支付问题，请提供具体的错误信息，我会帮您解决。",
+            "product_inquiry": "请告诉我您对哪款产品感兴趣，我会为您提供详细信息。",
+            "unknown": "欢迎使用我们的电商服务！我可以帮您处理订单查询、修改、取消等问题。"
+        }
+        response = fallback_responses.get(intent, fallback_responses["unknown"])
+
+    return {
+        "response": response,
+        "messages": state.messages + [{"role": "assistant", "content": response}]
+    }
 
 
 def order_processing_node(state: State, runtime: Runtime[Context]) -> Dict[str, Any]:

@@ -3,8 +3,13 @@ name = "week07"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12,<3.13"
 dependencies = [
+    "training-config[models]",
+    "ipykernel",
+    "jupyterlab>=4,<5",
+    "ipywidgets>=8,<9",
+    "langchain-huggingface>=1",
     # LangChain ecosystem
     "langchain>=0.1.0",
     "langchain-openai>=0.1.0",
@@ -15,11 +20,10 @@ dependencies = [
     "langgraph>=0.1.0",
 
     # Memory and language models
-    "langmem",
+    "langmem>=0.0.30",
 
     # Vector stores and embeddings
     "faiss-cpu>=1.7.0",
-    "langchain-community[faiss]>=0.1.0",
 
     # DashScope for embeddings
     "dashscope>=1.14.0",
@@ -36,3 +40,10 @@ dependencies = [
     # Standard library augmentations
     "typing-extensions>=4.0.0"
 ]
+
+[tool.uv.sources]
+training-config = { path = "../training_config", editable = true }
+
+[[tool.uv.index]]
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true

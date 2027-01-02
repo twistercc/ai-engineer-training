@@ -1,9 +1,8 @@
 """用本地 BGE 检索资料，再让百炼 qwen4-max 流式回答。"""
 
-import os
 from pathlib import Path
 
-from dotenv import load_dotenv
+from training_config import CHAT_MODEL, api_key, base_url
 from llama_index.core import SimpleDirectoryReader, VectorStoreIndex
 from llama_index.embeddings.langchain import LangchainEmbedding
 from llama_index.llms.openai_like import OpenAILike
@@ -11,7 +10,6 @@ from llama_index.llms.openai_like import OpenAILike
 from local_embeddings import MODEL_NAME, get_embeddings
 
 WEEK_DIR = Path(__file__).resolve().parents[1]
-load_dotenv(WEEK_DIR / ".env", override=True)
 
 
 def main():
@@ -28,9 +26,9 @@ def main():
 
     # 仅将问题和检索到的内容交给对话模型。
     llm = OpenAILike(
-        model="qwen4-max",
-        api_base=os.getenv("OPENAI_API_BASE") or "https://dashscope.aliyuncs.com/compatible-mode/v1",
-        api_key=os.getenv("OPENAI_API_KEY") or os.getenv("DASHSCOPE_API_KEY"),
+        model=CHAT_MODEL,
+        api_base=base_url(),
+        api_key=api_key(),
         is_chat_model=True,
     )
     query_engine = index.as_query_engine(llm=llm, streaming=True, similarity_top_k=1)
